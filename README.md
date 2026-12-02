@@ -8,6 +8,32 @@ By Getamesay Zegeye
 
 An auditable evaluation harness for scoring citation support against exact supplied PDF excerpts.
 
+## System Architecture
+
+```mermaid
+flowchart TD
+  N1["PDF excerpts and reviewed cases"]
+  N2["Frozen source and prompt bindings"]
+  N3["LLM judge"]
+  N4["Raw responses"]
+  N5["Versioned rubric"]
+  N6["Offline integrity validation"]
+  N7["Agreement report"]
+  N8["Human reference labels"]
+  N9["Promotion decision"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N5 --> N2
+  N4 --> N6
+  N6 --> N7
+  N8 --> N7
+  N7 --> N9
+  N6 --> N9
+```
+
+Integrity checks validate the response structure and bindings. The promotion decision uses the documented acceptance criteria.
+
 ## Current status
 
 V5 descriptive evaluation verified. Candidate not promoted. Original acceptance remains BLOCKED.
