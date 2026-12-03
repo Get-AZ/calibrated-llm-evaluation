@@ -10,9 +10,29 @@ An auditable evaluation harness for scoring citation support against exact suppl
 
 ## System Architecture
 
-![calibrated llm evaluation system architecture](docs/readme-system-architecture.svg)
+```mermaid
+flowchart TD
+  N1["PDF excerpts and reviewed cases"]
+  N2["Frozen source and prompt bindings"]
+  N3["LLM judge"]
+  N4["Raw responses"]
+  N5["Versioned rubric"]
+  N6["Offline integrity validation"]
+  N7["Agreement report"]
+  N8["Human reference labels"]
+  N9["Promotion decision"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N5 --> N2
+  N4 --> N6
+  N6 --> N7
+  N8 --> N7
+  N7 --> N9
+  N6 --> N9
+```
 
-The offline integrity checks verify response structure and bindings to the case evidence. The agreement report compares judge ratings with the original human references. Post-run amended references are an exploratory comparison using the same judge responses. The original acceptance decision remains blocked, and the candidate was not promoted.
+Integrity checks validate the response structure and bindings. The promotion decision uses the documented acceptance criteria.
 
 ## Current status
 
