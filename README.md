@@ -12,21 +12,17 @@ An auditable evaluation harness for scoring citation support against exact suppl
 
 ```mermaid
 flowchart TD
-  N1["Prepare claim and citation cases with exact PDF excerpts"]
-  N2["Bind each case to frozen source evidence and the versioned rubric"]
-  N3["Ask the LLM judge for a structured citation-support assessment"]
-  N4["Preserve the raw judge responses"]
-  N5["Validate response structure and evidence bindings offline"]
-  N6["Compare validated ratings with the original human labels"]
-  N7["Evaluate the candidate against the promotion criteria"]
-  N8["Record the original human reference labels"]
+  N1["`**Bind reviewed cases to exact evidence**
+The harness freezes the PDF excerpts and applies a versioned rubric to each citation assessment.`"]
+  N2["`**Collect the judge's assessments**
+The LLM judge returns structured ratings, and the harness preserves each raw response.`"]
+  N3["`**Check integrity and measure agreement**
+Offline checks verify the evidence bindings and structure. The report compares ratings with the original human labels.`"]
+  N4["`**Apply the promotion criteria**
+The original acceptance remains blocked, and the candidate was not promoted.`"]
   N1 --> N2
   N2 --> N3
   N3 --> N4
-  N4 --> N5
-  N5 --> N6
-  N6 --> N7
-  N8 --> N6
 ```
 
 The offline integrity checks verify response structure and bindings to the case evidence. The agreement report compares judge ratings with the original human references. Post-run amended references are an exploratory comparison using the same judge responses. The original acceptance decision remains blocked, and the candidate was not promoted.
