@@ -10,20 +10,7 @@ An auditable evaluation harness for scoring citation support against exact suppl
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-  N1["`**Bind reviewed cases to exact evidence**
-The harness freezes the PDF excerpts and applies a versioned rubric to each citation assessment.`"]
-  N2["`**Collect the judge's assessments**
-The LLM judge returns structured ratings, and the harness preserves each raw response.`"]
-  N3["`**Check integrity and measure agreement**
-Offline checks verify the evidence bindings and structure. The report compares ratings with the original human labels.`"]
-  N4["`**Apply the promotion criteria**
-The original acceptance remains blocked, and the candidate was not promoted.`"]
-  N1 --> N2
-  N2 --> N3
-  N3 --> N4
-```
+![calibrated llm evaluation system architecture](docs/readme-system-architecture.svg)
 
 The offline integrity checks verify response structure and bindings to the case evidence. The agreement report compares judge ratings with the original human references. Post-run amended references are an exploratory comparison using the same judge responses. The original acceptance decision remains blocked, and the candidate was not promoted.
 
